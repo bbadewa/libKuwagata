@@ -384,10 +384,7 @@ namespace KuwagataDLL {
     std::vector<int>* OSISReader::GetVersesBetweenMarkers(int startMarker, int endMarker, BibleIndexes::SelectionOption so, bool escalate) {
 		
 		if (startMarker > endMarker) {
-			int temp;
-			temp = startMarker;
-			startMarker = endMarker;
-			endMarker = temp;
+			std::swap(endMarker, startMarker);
 		}
 
         if (!verses.contains(std::to_string(startMarker))) {
