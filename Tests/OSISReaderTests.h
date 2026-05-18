@@ -1,5 +1,6 @@
 #pragma once
 #include "TestBase.h"
+#include <stdexcept>
 
 void TestCurrentReader() {
 	TEST_ASSERT_EQUAL_STRING(Kuwagata::GetCurrentVersion().c_str(), "kjv");

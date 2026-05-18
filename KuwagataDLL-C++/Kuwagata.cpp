@@ -1,17 +1,19 @@
 #include "Kuwagata.h"
+#include"BibleIndexes.h"
+#include"OSISReader.h"
 
 namespace KuwagataDLL {
-	std::vector<String>* Kuwagata::verses;
-	std::vector<String>* Kuwagata::plainVerseReferences;
-	std::vector<int>* Kuwagata::verseIds;
-	OSISReader* Kuwagata::reader;
+	std::vector<String>* verses;
+	std::vector<String>* plainVerseReferences;
+	std::vector<int>* verseIds;
+	OSISReader* reader;
 
 	/*
 	Initializes the DLL.
 	@param OSISpath the path to the current verses.json that the
 	DLL should read.
 	*/
-	KUWAGATA_DLL void Kuwagata::Initialize(String OSISpath){
+	KUWAGATA_DLL void Kuwagata::Initialize(std::string OSISpath){
 		reader = new OSISReader(OSISpath);
 	}
 
@@ -41,7 +43,7 @@ namespace KuwagataDLL {
 	@param newOSISPath the path to the new verses.json that the
 	DLL should read.
 	*/
-	KUWAGATA_DLL void Kuwagata::ChangeOSISPath(String newOSISPath){
+	KUWAGATA_DLL void Kuwagata::ChangeOSISPath(std::string newOSISPath){
 		reader->ChangeOSISPath(newOSISPath);
 	}
 
@@ -49,7 +51,7 @@ namespace KuwagataDLL {
 	Starts a new verse request. 
 	@param Verse the reference to retrieve.
 	*/
-	KUWAGATA_DLL void Kuwagata::StartNewRequest(String Verse){
+	KUWAGATA_DLL void Kuwagata::StartNewRequest(std::string Verse){
 
 		if (verseIds != nullptr) {
 			delete verseIds;
@@ -66,7 +68,7 @@ namespace KuwagataDLL {
 	/*
 	Returns the OSISReader.
 	*/
-	KUWAGATA_DLL String Kuwagata::GetCurrentVersion()
+	KUWAGATA_DLL std::string Kuwagata::GetCurrentVersion()
 	{
 		return reader->getVersion();
 	}

@@ -4,10 +4,10 @@
 using namespace KuwagataDLL;
 
 std::vector<int>* ids;
-std::vector<String>* verses;
-std::vector<String>* refs;
+std::vector<std::string>* verses;
+std::vector<std::string>* refs;
 
-void LoadReference(String reference) {
+void LoadReference(std::string reference) {
 	Kuwagata::StartNewRequest(reference);
 
 	ids = Kuwagata::GetVerseIDs();

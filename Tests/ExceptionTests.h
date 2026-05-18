@@ -1,4 +1,5 @@
 #include"TestBase.h"
+#include<UserException.h> //Yes, but this is a band-aid solution. We have to refactor GetRaisedExceptions into some struct or w/e. 
 #pragma once
 using namespace KuwagataDLL;
 
