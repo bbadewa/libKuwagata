@@ -1,6 +1,6 @@
 #include"unity.h"
 #include"Kuwagata.h"
-#include "ExceptionTests.h";
+#include "ExceptionTests.h"
 #include "VerseTests.h"
 #include "OSISReaderTests.h"
 #include<stdio.h>

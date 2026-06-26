@@ -3,9 +3,9 @@
 #include"OSISReader.h"
 
 namespace KuwagataDLL {
-	std::vector<String>* verses;
-	std::vector<String>* plainVerseReferences;
-	std::vector<int>* verseIds;
+	std::vector<String> verses;
+	std::vector<String> plainVerseReferences;
+	std::vector<int> verseIds;
 	OSISReader* reader;
 
 	/*
@@ -23,9 +23,6 @@ namespace KuwagataDLL {
 	*/
 	KUWAGATA_DLL void Kuwagata::Release()
 	{
-		delete verseIds;
-		delete verses;
-		delete plainVerseReferences;
 		delete reader;
 	}
 
@@ -53,16 +50,11 @@ namespace KuwagataDLL {
 	*/
 	KUWAGATA_DLL void Kuwagata::StartNewRequest(std::string Verse){
 
-		if (verseIds != nullptr) {
-			delete verseIds;
-			delete plainVerseReferences;
-			delete verses;
-		}
 
 		verseIds = reader->GetReferencesFromString(Verse, false);
-		verses = reader->GetVersesFromReferences(*verseIds);
+		verses = reader->GetVersesFromReferences(verseIds);
 
-		plainVerseReferences = reader->BatchDecodeAllReferences(*verseIds);
+		plainVerseReferences = reader->BatchDecodeAllReferences(verseIds);
 	}
 
 	/*
@@ -76,7 +68,7 @@ namespace KuwagataDLL {
 	/*
 	Returns a pointer to the verses retrieved by this DLL.
 	*/
-	KUWAGATA_DLL std::vector<String>* Kuwagata::GetVerses()
+	KUWAGATA_DLL std::vector<String> Kuwagata::GetVerses()
 	{
 		return verses;
 	}
@@ -84,7 +76,7 @@ namespace KuwagataDLL {
 	/*
 	Returns a pointer to the references retrieved by this DLL.
 	*/
-	KUWAGATA_DLL std::vector<String>* Kuwagata::GetReferences()
+	KUWAGATA_DLL std::vector<String> Kuwagata::GetReferences()
 	{
 		return plainVerseReferences;
 	}
@@ -92,7 +84,7 @@ namespace KuwagataDLL {
 	/*
 	Returns a pointer to the verse IDs retrieved by this DLL.
 	*/
-	KUWAGATA_DLL std::vector<int>* Kuwagata::GetVerseIDs()
+	KUWAGATA_DLL std::vector<int> Kuwagata::GetVerseIDs()
 	{
 		return verseIds;
 	}

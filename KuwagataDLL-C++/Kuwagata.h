@@ -20,9 +20,9 @@ namespace KuwagataDLL {
 		KUWAGATA_DLL static void StartNewRequest(std::string Verse);
 		KUWAGATA_DLL static std::string GetCurrentVersion();
 		KUWAGATA_DLL static std::vector<UserException> GetRaisedExceptions();
-		KUWAGATA_DLL static std::vector<std::string>* GetVerses();
-		KUWAGATA_DLL static std::vector<std::string>* GetReferences();
-		KUWAGATA_DLL static std::vector<int>* GetVerseIDs();
+		KUWAGATA_DLL static std::vector<std::string> GetVerses();
+		KUWAGATA_DLL static std::vector<std::string> GetReferences();
+		KUWAGATA_DLL static std::vector<int> GetVerseIDs();
 		KUWAGATA_DLL static void Release();
 	};
 }

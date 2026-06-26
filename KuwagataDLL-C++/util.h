@@ -7,7 +7,7 @@ namespace KuwagataDLL {
 
 	class Util {
 	public:
-		static std::vector<std::string>* split(std::string string, char splitter);
+		static std::vector<std::string> split(std::string string, char splitter);
 	};
 
 }

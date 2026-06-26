@@ -3,9 +3,9 @@
 #pragma once
 using namespace KuwagataDLL;
 
-std::vector<int>* ids;
-std::vector<std::string>* verses;
-std::vector<std::string>* refs;
+std::vector<int> ids;
+std::vector<std::string> verses;
+std::vector<std::string> refs;
 
 void LoadReference(std::string reference) {
 	Kuwagata::StartNewRequest(reference);
@@ -19,9 +19,6 @@ void tearDown() {
 	
 }
 
-void setUp()
-{
-	ids = nullptr;
-	verses = nullptr;
-	refs = nullptr;
+void setUp() {
+
 }

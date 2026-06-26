@@ -31,23 +31,23 @@ namespace KuwagataDLL {
 	{
 		switch (this->type) {
 		case UNKNOWN_BOOK:
-			return std::string("Unknown book: \"" + offendingUserInput + "\" did not match any of the 66 books loaded.");
+			return "Unknown book: \"" + offendingUserInput + "\" did not match any of the 66 books loaded.";
 			break;
 		case CHAPTER_OUT_OF_RANGE:
 			{
 			std::string  reference = OSISReader::DecodeReference(exceptionReference);
-				return std::string("Chapter selection \"" + reference + "\" out of range for book "
-					+ BibleIndexes::GetFromBiblePlainArray(exceptionReference / BibleIndexes::SelectionOption::Book));
+				return "Chapter selection \"" + reference + "\" out of range for book "
+					+ BibleIndexes::GetFromBiblePlainArray(exceptionReference / BibleIndexes::SelectionOption::Book);
 			}
 			break;
 		case VERSE_OUT_OF_RANGE:
 			{
 			std::string  reference = OSISReader::DecodeReference(exceptionReference);
-				return std::string("Reference \"" + reference + "\" out of range for selected chapter.");
+				return "Reference \"" + reference + "\" out of range for selected chapter.";
 			}
 			break;
 		default:
-			return NULL;
+			return "NULL";
 			break;
 		}
 	}
