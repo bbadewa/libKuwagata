@@ -10,6 +10,7 @@ set(libKuwagataSource "${CMAKE_CURRENT_SOURCE_DIR}/src")
 
 file(GLOB_RECURSE libKuwaSource "${libKuwagataSource}/*.cpp")
 file(GLOB_RECURSE TestsSource "${CMAKE_CURRENT_SOURCE_DIR}/tests/*.cpp"  "${CMAKE_CURRENT_SOURCE_DIR}/tests/*.c")
+set(CMAKE_WINDOWS_EXPORT_ALL_SYMBOLS ON)
 
 add_library(libKuwagata SHARED ${libKuwaSource} )
 
