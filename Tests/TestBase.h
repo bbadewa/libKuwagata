@@ -1,7 +1,7 @@
 #include"Kuwagata.h"
 #include"unity.h"
 #pragma once
-using namespace KuwagataDLL;
+using namespace libKuwagata;
 
 std::vector<int> ids;
 std::vector<std::string> verses;

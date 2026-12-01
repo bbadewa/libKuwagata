@@ -5,9 +5,9 @@
 using String = std::string;
 using Regex = std::regex;
 
-namespace KuwagataDLL {
+namespace libKuwagata {
 
-	//The BibleIndexes class, holding important secondary information required for DLL operation.
+	//The BibleIndexes class, holding important secondary information required for library operation.
 	class BibleIndexes {
 
 		public:

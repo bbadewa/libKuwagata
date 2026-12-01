@@ -12,15 +12,18 @@
 
 #pragma warning(disable: 4251) //offendingUserInput will ideally, Never Ever be used by a client program itself. Safe to ignore.
 
-#ifndef KUWAGATA_DLL_EXPORTS
-#define KUWAGATA_DLL __declspec(dllexport)
-#else 
-#define KUWAGATA_DLL __declspec(dllimport)
+#if defined(_WIN32) || defined(_WIN64)
+    #ifndef LIB_KUWAGATA_EXPORTS
+        #define LIB_KUWAGATA __declspec(dllexport)
+    #else
+        #define LIB_KUWAGATA __declspec(dllimport)
+    #endif
+#else
+    #define LIB_KUWAGATA __attribute__((visibility("default")))
 #endif
 
-namespace KuwagataDLL {
+namespace libKuwagata {
 
-	
 	enum ExceptionType {
 		UNKNOWN_BOOK, //You referenced a book that we don't have.
 		CHAPTER_OUT_OF_RANGE, //Your chapter is out of range for the book we have.
@@ -31,7 +34,7 @@ namespace KuwagataDLL {
 	The UserException class, designed to allow users to understand errors returned by KuwagataDLL more comprehensively
 	and to increase program fault-tolerance. 
 	*/
-	class KUWAGATA_DLL UserException {
+	class LIB_KUWAGATA UserException {
 		public:
 			
 			UserException(ExceptionType eType, int reference);

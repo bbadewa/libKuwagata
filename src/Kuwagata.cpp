@@ -2,26 +2,26 @@
 #include"BibleIndexes.h"
 #include"OSISReader.h"
 
-namespace KuwagataDLL {
+namespace libKuwagata {
 	std::vector<String> verses;
 	std::vector<String> plainVerseReferences;
 	std::vector<int> verseIds;
 	OSISReader* reader;
 
 	/*
-	Initializes the DLL.
+	Initializes the library.
 	@param OSISpath the path to the current verses.json that the
-	DLL should read.
+	library should read.
 	*/
-	KUWAGATA_DLL void Kuwagata::Initialize(std::string OSISpath){
+	LIB_KUWAGATA void Kuwagata::Initialize(std::string OSISpath){
 		reader = new OSISReader(OSISpath);
 	}
 
 	/*
-	Releases all dynamically allocated memory held by the DLL.
+	Releases all dynamically allocated memory held by the library.
 	De-initializes the current OSISReader. 
 	*/
-	KUWAGATA_DLL void Kuwagata::Release()
+	LIB_KUWAGATA void Kuwagata::Release()
 	{
 		delete reader;
 	}
@@ -30,7 +30,7 @@ namespace KuwagataDLL {
 	* Gets the current vector of UserExceptions.
 	* @return the vector of UserExceptions held by the current OSISReader.
 	*/
-	KUWAGATA_DLL std::vector<UserException> Kuwagata::GetRaisedExceptions()
+	LIB_KUWAGATA std::vector<UserException> Kuwagata::GetRaisedExceptions()
 	{
 		return reader->getRaisedExceptions();
 	}
@@ -38,9 +38,9 @@ namespace KuwagataDLL {
 	/*
 	Changes the OSIS path.
 	@param newOSISPath the path to the new verses.json that the
-	DLL should read.
+	library should read.
 	*/
-	KUWAGATA_DLL void Kuwagata::ChangeOSISPath(std::string newOSISPath){
+	LIB_KUWAGATA void Kuwagata::ChangeOSISPath(std::string newOSISPath){
 		reader->ChangeOSISPath(newOSISPath);
 	}
 
@@ -48,7 +48,7 @@ namespace KuwagataDLL {
 	Starts a new verse request. 
 	@param Verse the reference to retrieve.
 	*/
-	KUWAGATA_DLL void Kuwagata::StartNewRequest(std::string Verse){
+	LIB_KUWAGATA void Kuwagata::StartNewRequest(std::string Verse){
 
 
 		verseIds = reader->GetReferencesFromString(Verse, false);
@@ -60,31 +60,31 @@ namespace KuwagataDLL {
 	/*
 	Returns the OSISReader.
 	*/
-	KUWAGATA_DLL std::string Kuwagata::GetCurrentVersion()
+	LIB_KUWAGATA std::string Kuwagata::GetCurrentVersion()
 	{
 		return reader->getVersion();
 	}
 
 	/*
-	Returns a pointer to the verses retrieved by this DLL.
+	Returns a pointer to the verses retrieved by this library.
 	*/
-	KUWAGATA_DLL std::vector<String> Kuwagata::GetVerses()
+	LIB_KUWAGATA std::vector<String> Kuwagata::GetVerses()
 	{
 		return verses;
 	}
 
 	/*
-	Returns a pointer to the references retrieved by this DLL.
+	Returns a copy of the references retrieved by this library.
 	*/
-	KUWAGATA_DLL std::vector<String> Kuwagata::GetReferences()
+	LIB_KUWAGATA std::vector<String> Kuwagata::GetReferences()
 	{
 		return plainVerseReferences;
 	}
 
 	/*
-	Returns a pointer to the verse IDs retrieved by this DLL.
+	Returns a pointer to the verse IDs retrieved by this library.
 	*/
-	KUWAGATA_DLL std::vector<int> Kuwagata::GetVerseIDs()
+	LIB_KUWAGATA std::vector<int> Kuwagata::GetVerseIDs()
 	{
 		return verseIds;
 	}

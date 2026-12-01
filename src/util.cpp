@@ -1,7 +1,7 @@
 #include "util.h"
 
 
-namespace KuwagataDLL {
+namespace libKuwagata {
 
 	
 

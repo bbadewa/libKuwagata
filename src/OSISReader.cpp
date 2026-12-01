@@ -6,7 +6,7 @@
 #include<iostream>
 
 
-namespace KuwagataDLL {
+namespace libKuwagata {
 
     void TestOSISPath(fs::path path) {
         if (!fs::exists(path)) {

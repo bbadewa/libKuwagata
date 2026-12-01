@@ -15,7 +15,7 @@ using JSON = nlohmann::json;
 
 
 
-namespace KuwagataDLL {
+namespace libKuwagata {
 
 	//The OSISReader class, designed to parse JSON files in Open Scripture Information Standard format.
 	class OSISReader {
@@ -47,4 +47,4 @@ namespace KuwagataDLL {
 	};
 }
 
-#endif;
+#endif

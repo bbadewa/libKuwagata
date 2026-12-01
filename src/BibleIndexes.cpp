@@ -1,5 +1,5 @@
 #include "BibleIndexes.h"
-namespace KuwagataDLL {
+namespace libKuwagata {
 
     
 

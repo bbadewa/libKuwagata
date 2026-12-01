@@ -1,6 +1,6 @@
 #include "UserException.h"
 #include"OSISReader.h"
-namespace KuwagataDLL {
+namespace libKuwagata {
 
 	/*
 	Constructor for a UserException pertaining to a certain reference.

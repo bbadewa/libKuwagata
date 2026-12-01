@@ -3,7 +3,7 @@
 #include <cstdlib>
 #ifndef UTIL
 #define UTIL
-namespace KuwagataDLL {
+namespace libKuwagata {
 
 	class Util {
 	public:
